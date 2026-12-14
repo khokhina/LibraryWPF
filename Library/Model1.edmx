@@ -1,0 +1,435 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище user63_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="KP_BookLoans">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_reader" Type="int" Nullable="false" />
+          <Property Name="id_book" Type="int" Nullable="false" />
+          <Property Name="id_user" Type="int" Nullable="false" />
+          <Property Name="loanDate" Type="date" Nullable="false" />
+          <Property Name="dueDate" Type="date" Nullable="false" />
+          <Property Name="returnDate" Type="date" />
+        </EntityType>
+        <EntityType Name="KP_Books">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="isbn" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="author" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="publisher" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="publishYear" Type="int" Nullable="false" />
+          <Property Name="pageCount" Type="int" Nullable="false" />
+          <Property Name="price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="totalCopies" Type="int" Nullable="false" />
+          <Property Name="availableCopies" Type="int" Nullable="false" />
+          <Property Name="id_area" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KP_KnowledgeAreas">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="code" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KP_Readers">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="last_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ticketNumber" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="faculty" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="groupName" Type="nvarchar" MaxLength="30" />
+          <Property Name="phone" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="birthDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KP_Roles">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="roleName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KP_Users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="passwordHash" Type="nvarchar" MaxLength="256" Nullable="false" />
+          <Property Name="last_name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="id_role" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_KP_BookLoans_Books">
+          <End Role="KP_Books" Type="Self.KP_Books" Multiplicity="1" />
+          <End Role="KP_BookLoans" Type="Self.KP_BookLoans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_Books">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_BookLoans">
+              <PropertyRef Name="id_book" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KP_BookLoans_Readers">
+          <End Role="KP_Readers" Type="Self.KP_Readers" Multiplicity="1" />
+          <End Role="KP_BookLoans" Type="Self.KP_BookLoans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_Readers">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_BookLoans">
+              <PropertyRef Name="id_reader" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KP_BookLoans_Users">
+          <End Role="KP_Users" Type="Self.KP_Users" Multiplicity="1" />
+          <End Role="KP_BookLoans" Type="Self.KP_BookLoans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_BookLoans">
+              <PropertyRef Name="id_user" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KP_Books_KnowledgeAreas">
+          <End Role="KP_KnowledgeAreas" Type="Self.KP_KnowledgeAreas" Multiplicity="1" />
+          <End Role="KP_Books" Type="Self.KP_Books" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_KnowledgeAreas">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_Books">
+              <PropertyRef Name="id_area" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KP_Users_Roles">
+          <End Role="KP_Roles" Type="Self.KP_Roles" Multiplicity="1" />
+          <End Role="KP_Users" Type="Self.KP_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_Roles">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_Users">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user63_dbModelContainer">
+          <EntitySet Name="KP_BookLoans" EntityType="Self.KP_BookLoans" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KP_Books" EntityType="Self.KP_Books" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KP_KnowledgeAreas" EntityType="Self.KP_KnowledgeAreas" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KP_Readers" EntityType="Self.KP_Readers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KP_Roles" EntityType="Self.KP_Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KP_Users" EntityType="Self.KP_Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_KP_BookLoans_Books" Association="Self.FK_KP_BookLoans_Books">
+            <End Role="KP_Books" EntitySet="KP_Books" />
+            <End Role="KP_BookLoans" EntitySet="KP_BookLoans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KP_BookLoans_Readers" Association="Self.FK_KP_BookLoans_Readers">
+            <End Role="KP_Readers" EntitySet="KP_Readers" />
+            <End Role="KP_BookLoans" EntitySet="KP_BookLoans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KP_BookLoans_Users" Association="Self.FK_KP_BookLoans_Users">
+            <End Role="KP_Users" EntitySet="KP_Users" />
+            <End Role="KP_BookLoans" EntitySet="KP_BookLoans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KP_Books_KnowledgeAreas" Association="Self.FK_KP_Books_KnowledgeAreas">
+            <End Role="KP_KnowledgeAreas" EntitySet="KP_KnowledgeAreas" />
+            <End Role="KP_Books" EntitySet="KP_Books" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KP_Users_Roles" Association="Self.FK_KP_Users_Roles">
+            <End Role="KP_Roles" EntitySet="KP_Roles" />
+            <End Role="KP_Users" EntitySet="KP_Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user63_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="KP_BookLoans">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_reader" Type="Int32" Nullable="false" />
+          <Property Name="id_book" Type="Int32" Nullable="false" />
+          <Property Name="id_user" Type="Int32" Nullable="false" />
+          <Property Name="loanDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="dueDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="returnDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="KP_Books" Relationship="Self.FK_KP_BookLoans_Books" FromRole="KP_BookLoans" ToRole="KP_Books" />
+          <NavigationProperty Name="KP_Readers" Relationship="Self.FK_KP_BookLoans_Readers" FromRole="KP_BookLoans" ToRole="KP_Readers" />
+          <NavigationProperty Name="KP_Users" Relationship="Self.FK_KP_BookLoans_Users" FromRole="KP_BookLoans" ToRole="KP_Users" />
+        </EntityType>
+        <EntityType Name="KP_Books">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="isbn" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="title" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="author" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="publisher" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="publishYear" Type="Int32" Nullable="false" />
+          <Property Name="pageCount" Type="Int32" Nullable="false" />
+          <Property Name="price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="totalCopies" Type="Int32" Nullable="false" />
+          <Property Name="availableCopies" Type="Int32" Nullable="false" />
+          <Property Name="id_area" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="KP_BookLoans" Relationship="Self.FK_KP_BookLoans_Books" FromRole="KP_Books" ToRole="KP_BookLoans" />
+          <NavigationProperty Name="KP_KnowledgeAreas" Relationship="Self.FK_KP_Books_KnowledgeAreas" FromRole="KP_Books" ToRole="KP_KnowledgeAreas" />
+        </EntityType>
+        <EntityType Name="KP_KnowledgeAreas">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="code" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="KP_Books" Relationship="Self.FK_KP_Books_KnowledgeAreas" FromRole="KP_KnowledgeAreas" ToRole="KP_Books" />
+        </EntityType>
+        <EntityType Name="KP_Readers">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ticketNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="faculty" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="groupName" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="birthDate" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="KP_BookLoans" Relationship="Self.FK_KP_BookLoans_Readers" FromRole="KP_Readers" ToRole="KP_BookLoans" />
+        </EntityType>
+        <EntityType Name="KP_Roles">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="roleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="KP_Users" Relationship="Self.FK_KP_Users_Roles" FromRole="KP_Roles" ToRole="KP_Users" />
+        </EntityType>
+        <EntityType Name="KP_Users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="passwordHash" Type="String" MaxLength="256" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="id_role" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="KP_BookLoans" Relationship="Self.FK_KP_BookLoans_Users" FromRole="KP_Users" ToRole="KP_BookLoans" />
+          <NavigationProperty Name="KP_Roles" Relationship="Self.FK_KP_Users_Roles" FromRole="KP_Users" ToRole="KP_Roles" />
+        </EntityType>
+        <Association Name="FK_KP_BookLoans_Books">
+          <End Role="KP_Books" Type="Self.KP_Books" Multiplicity="1" />
+          <End Role="KP_BookLoans" Type="Self.KP_BookLoans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_Books">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_BookLoans">
+              <PropertyRef Name="id_book" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KP_BookLoans_Readers">
+          <End Role="KP_Readers" Type="Self.KP_Readers" Multiplicity="1" />
+          <End Role="KP_BookLoans" Type="Self.KP_BookLoans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_Readers">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_BookLoans">
+              <PropertyRef Name="id_reader" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KP_BookLoans_Users">
+          <End Role="KP_Users" Type="Self.KP_Users" Multiplicity="1" />
+          <End Role="KP_BookLoans" Type="Self.KP_BookLoans" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_Users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_BookLoans">
+              <PropertyRef Name="id_user" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KP_Books_KnowledgeAreas">
+          <End Role="KP_KnowledgeAreas" Type="Self.KP_KnowledgeAreas" Multiplicity="1" />
+          <End Role="KP_Books" Type="Self.KP_Books" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_KnowledgeAreas">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_Books">
+              <PropertyRef Name="id_area" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_KP_Users_Roles">
+          <End Role="KP_Roles" Type="Self.KP_Roles" Multiplicity="1" />
+          <End Role="KP_Users" Type="Self.KP_Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KP_Roles">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="KP_Users">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user63_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="KP_BookLoans" EntityType="Self.KP_BookLoans" />
+          <EntitySet Name="KP_Books" EntityType="Self.KP_Books" />
+          <EntitySet Name="KP_KnowledgeAreas" EntityType="Self.KP_KnowledgeAreas" />
+          <EntitySet Name="KP_Readers" EntityType="Self.KP_Readers" />
+          <EntitySet Name="KP_Roles" EntityType="Self.KP_Roles" />
+          <EntitySet Name="KP_Users" EntityType="Self.KP_Users" />
+          <AssociationSet Name="FK_KP_BookLoans_Books" Association="Self.FK_KP_BookLoans_Books">
+            <End Role="KP_Books" EntitySet="KP_Books" />
+            <End Role="KP_BookLoans" EntitySet="KP_BookLoans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KP_BookLoans_Readers" Association="Self.FK_KP_BookLoans_Readers">
+            <End Role="KP_Readers" EntitySet="KP_Readers" />
+            <End Role="KP_BookLoans" EntitySet="KP_BookLoans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KP_BookLoans_Users" Association="Self.FK_KP_BookLoans_Users">
+            <End Role="KP_Users" EntitySet="KP_Users" />
+            <End Role="KP_BookLoans" EntitySet="KP_BookLoans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KP_Books_KnowledgeAreas" Association="Self.FK_KP_Books_KnowledgeAreas">
+            <End Role="KP_KnowledgeAreas" EntitySet="KP_KnowledgeAreas" />
+            <End Role="KP_Books" EntitySet="KP_Books" />
+          </AssociationSet>
+          <AssociationSet Name="FK_KP_Users_Roles" Association="Self.FK_KP_Users_Roles">
+            <End Role="KP_Roles" EntitySet="KP_Roles" />
+            <End Role="KP_Users" EntitySet="KP_Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user63_dbModelContainer" CdmEntityContainer="user63_dbEntities">
+          <EntitySetMapping Name="KP_BookLoans">
+            <EntityTypeMapping TypeName="user63_dbModel.KP_BookLoans">
+              <MappingFragment StoreEntitySet="KP_BookLoans">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="id_reader" ColumnName="id_reader" />
+                <ScalarProperty Name="id_book" ColumnName="id_book" />
+                <ScalarProperty Name="id_user" ColumnName="id_user" />
+                <ScalarProperty Name="loanDate" ColumnName="loanDate" />
+                <ScalarProperty Name="dueDate" ColumnName="dueDate" />
+                <ScalarProperty Name="returnDate" ColumnName="returnDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KP_Books">
+            <EntityTypeMapping TypeName="user63_dbModel.KP_Books">
+              <MappingFragment StoreEntitySet="KP_Books">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="isbn" ColumnName="isbn" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="author" ColumnName="author" />
+                <ScalarProperty Name="publisher" ColumnName="publisher" />
+                <ScalarProperty Name="publishYear" ColumnName="publishYear" />
+                <ScalarProperty Name="pageCount" ColumnName="pageCount" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="totalCopies" ColumnName="totalCopies" />
+                <ScalarProperty Name="availableCopies" ColumnName="availableCopies" />
+                <ScalarProperty Name="id_area" ColumnName="id_area" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KP_KnowledgeAreas">
+            <EntityTypeMapping TypeName="user63_dbModel.KP_KnowledgeAreas">
+              <MappingFragment StoreEntitySet="KP_KnowledgeAreas">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KP_Readers">
+            <EntityTypeMapping TypeName="user63_dbModel.KP_Readers">
+              <MappingFragment StoreEntitySet="KP_Readers">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="ticketNumber" ColumnName="ticketNumber" />
+                <ScalarProperty Name="faculty" ColumnName="faculty" />
+                <ScalarProperty Name="groupName" ColumnName="groupName" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="birthDate" ColumnName="birthDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KP_Roles">
+            <EntityTypeMapping TypeName="user63_dbModel.KP_Roles">
+              <MappingFragment StoreEntitySet="KP_Roles">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="roleName" ColumnName="roleName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KP_Users">
+            <EntityTypeMapping TypeName="user63_dbModel.KP_Users">
+              <MappingFragment StoreEntitySet="KP_Users">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="passwordHash" ColumnName="passwordHash" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

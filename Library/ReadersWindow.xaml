@@ -1,0 +1,108 @@
+﻿<Window x:Class="Library.ReadersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Library"
+        mc:Ignorable="d"
+        Title="Реестр читателей" 
+        Height="680" Width="1200"
+        MinHeight="550" MinWidth="950"
+        WindowStartupLocation="CenterScreen"
+        Background="#1E1610">
+
+    <Window.Resources>
+  
+        <Style x:Key="WrapCellStyle" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="6,5"/>
+        </Style>
+
+        <Style x:Key="CenterCellStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="4,5"/>
+        </Style>
+
+     
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#2B1D14"/>
+            <Setter Property="Foreground" Value="#FFF8F0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,8"/>
+            <Setter Property="BorderBrush" Value="#4D5C3D28"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Image Source="/Image2.png" Stretch="UniformToFill" Opacity="0.82"/>
+
+        <Border Margin="25" Background="#F5FAF5EE" BorderBrush="#B08968" BorderThickness="1" CornerRadius="12" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+            
+                <Grid Grid.Row="0" Margin="0,0,0,15">
+                    <TextBlock Text="РЕЕСТР ЧИТАТЕЛЕЙ" FontSize="20" FontWeight="Bold" Foreground="#2B1D14" FontFamily="Century Gothic" VerticalAlignment="Center"/>
+                    <Button Content="← Назад" HorizontalAlignment="Right" Height="34" Padding="18,0"
+                            Background="#2B1D14" Foreground="#FFF8F0" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"
+                            Click="BtnBack_Click"/>
+                </Grid>
+
+    
+                <Grid Grid.Row="1" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Поиск читателя по фамилии, имени или номеру билета:" FontSize="12" Foreground="#6F4E37" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtSearch" Height="34" Padding="8,0" VerticalContentAlignment="Center"
+                                 Background="#FFFDF9" BorderBrush="#B08968" TextChanged="TxtSearch_TextChanged"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="1" Content="Сбросить" Height="34" Padding="15,0" VerticalAlignment="Bottom"
+                            Background="#E6CCB2" Foreground="#2B1D14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"
+                            Click="BtnReset_Click"/>
+                </Grid>
+
+                <DataGrid x:Name="DgReaders" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                          Background="#FFFDF9" RowBackground="#FFFDF9" AlternatingRowBackground="#F5EBE0"
+                          BorderBrush="#D4A373" GridLinesVisibility="All" HorizontalGridLinesBrush="#E6CCB2" VerticalGridLinesBrush="#E6CCB2"
+                          HeadersVisibility="Column" SelectionMode="Single" FontSize="13" MinRowHeight="36">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="№ билета" Binding="{Binding ticketNumber}" Width="140" FontWeight="SemiBold" ElementStyle="{StaticResource CenterCellStyle}"/>
+                        <DataGridTextColumn Header="Фамилия" Binding="{Binding last_name}" Width="1.2*" ElementStyle="{StaticResource WrapCellStyle}"/>
+                        <DataGridTextColumn Header="Имя" Binding="{Binding name}" Width="1.1*" ElementStyle="{StaticResource WrapCellStyle}"/>
+                        <DataGridTextColumn Header="Факультет" Binding="{Binding faculty}" Width="2.2*" ElementStyle="{StaticResource WrapCellStyle}"/>
+                        <DataGridTextColumn Header="Группа" Binding="{Binding groupName}" Width="100" ElementStyle="{StaticResource CenterCellStyle}"/>
+                        <DataGridTextColumn Header="Телефон" Binding="{Binding phone}" Width="155" ElementStyle="{StaticResource CenterCellStyle}"/>
+                        <DataGridTextColumn Header="Дата рождения" Binding="{Binding birthDate, StringFormat={}{0:dd.MM.yyyy}}" Width="125" ElementStyle="{StaticResource CenterCellStyle}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+
+                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button Content="+ Добавить читателя" Height="38" Padding="18,0" Margin="0,0,10,0"
+                            Background="#B45309" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"
+                            Click="BtnAdd_Click"/>
+                    <Button Content="Редактировать" Height="38" Padding="18,0" Margin="0,0,10,0"
+                            Background="#7F5539" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"
+                            Click="BtnEdit_Click"/>
+                    <Button x:Name="BtnDelete" Content="Удалить" Height="38" Padding="18,0"
+                            Background="#991B1B" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"
+                            Click="BtnDelete_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

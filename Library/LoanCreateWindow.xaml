@@ -1,0 +1,75 @@
+﻿<Window x:Class="Library.LoanCreateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Library"
+        mc:Ignorable="d"
+        Icon="/icon.ico"
+        Title="Оформление выдачи книги" 
+        Height="430" Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#1E1610">
+
+    <Window.Resources>
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#2B1D14"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Image Source="/Image2.png" Stretch="UniformToFill" Opacity="0.82"/>
+
+        <Border Margin="20" Background="#F5FAF5EE" BorderBrush="#B08968" BorderThickness="1" CornerRadius="12" Padding="22">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="ОФОРМЛЕНИЕ ВЫДАЧИ КНИГИ" 
+                           FontSize="18" FontWeight="Bold" Foreground="#2B1D14" FontFamily="Century Gothic" Margin="0,0,0,15"/>
+                <StackPanel Grid.Row="1">
+                    <TextBlock Text="Выберите или введите читателя *" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox x:Name="CmbReader" Height="34" FontSize="13" VerticalContentAlignment="Center"
+          IsEditable="True" IsTextSearchEnabled="False" StaysOpenOnEdit="True"
+          TextBoxBase.TextChanged="CmbReader_TextChanged"
+          DisplayMemberPath="DisplayText" SelectedValuePath="Id" Margin="0,0,0,12"/>
+                    <TextBlock Text="Выберите или введите книгу (только в наличии) *" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox x:Name="CmbBook" Height="34" FontSize="13" VerticalContentAlignment="Center"
+          IsEditable="True" IsTextSearchEnabled="False" StaysOpenOnEdit="True"
+          TextBoxBase.TextChanged="CmbBook_TextChanged"
+          DisplayMemberPath="DisplayText" SelectedValuePath="Id" Margin="0,0,0,12"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Дата выдачи *" Style="{StaticResource LabelStyle}"/>
+                            <DatePicker x:Name="DpLoanDate" Height="34" FontSize="13" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Плановый возврат *" Style="{StaticResource LabelStyle}"/>
+                            <DatePicker x:Name="DpDueDate" Height="34" FontSize="13" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                    <Button Content="Выдать книгу" Height="36" Padding="20,0" Margin="0,0,10,0"
+                            Background="#B45309" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"
+                            Click="BtnIssue_Click"/>
+                    <Button Content="Отмена" Height="36" Padding="18,0"
+                            Background="#E6CCB2" Foreground="#2B1D14" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"
+                            Click="BtnCancel_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
